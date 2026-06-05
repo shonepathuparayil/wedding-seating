@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Your Table</title>
+    <style>
+        /* Styles the background using your photo */
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 0;
+            padding: 50px 20px;
+            /* Make sure to rename your image to 'background.jpg' or update the name below */
+            background-image: url('background.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            box-sizing: border-box;
+        }
+
+        /* The card container where guests type their name */
+        .container {
+            width: 100%;
+            max-width: 400px;
+            background: rgba(255, 255, 255, 0.92); /* White background with slight transparency */
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+            box-sizing: border-box;
+        }
+
+        h2 {
+            margin-top: 0;
+            color: #333;
+        }
+
+        p {
+            color: #555;
+            font-size: 16px;
+        }
+
+        /* Input styling */
+        input { 
+            width: 100%; 
+            padding: 12px; 
+            margin: 15px 0; 
+            border: 1px solid #ccc; 
+            border-radius: 8px; 
+            font-size: 16px; 
+            box-sizing: border-box;
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: #007BFF;
+        }
+
+        /* Button styling */
+        button { 
+            width: 100%;
+            padding: 12px; 
+            background-color: #007BFF; 
+            color: white; 
+            border: none; 
+            border-radius: 8px; 
+            font-size: 16px; 
+            font-weight: bold;
+            cursor: pointer; 
+            transition: background 0.3s; 
+        }
+        
+        button:hover { 
+            background-color: #0056b3; 
+        }
+
+        /* Result display area */
+        #result { 
+            margin-top: 25px; 
+            font-size: 24px; 
+            font-weight: bold; 
+            color: #333; 
+            min-height: 40px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Welcome!</h2>
+    <p>Enter your full name to find your table:</p>
+    <input type="text" id="guestName" placeholder="e.g. John Doe">
+    <button onclick="findTable()">Find My Table</button>
+    <div id="result"></div>
+</div>
+
+<script>
+    // 1. Enter your real guest list here. 
+    // Keep the names strictly lowercase inside the quotes for perfect matching.
+    const guestList = {
+        "john doe": "Table 1",
+        "jane smith": "Table 3",
+        "alex jones": "Table 2",
+        "mary berry": "VIP Table"
+    };
+
+    // 2. The Logic to Search the Name
+    function findTable() {
+        const nameInput = document.getElementById("guestName").value.trim().toLowerCase();
+        const resultDiv = document.getElementById("result");
+
+        if (nameInput === "") {
+            resultDiv.innerHTML = "<span style='color: #dc3545; font-size: 16px;'>Please enter a name.</span>";
+            return;
+        }
+
+        if (guestList[nameInput]) {
+            resultDiv.innerHTML = `You are at: <br><span style="color: #28a745; font-size: 32px; display: block; margin-top: 10px;">${guestList[nameInput]}</span>`;
+        } else {
+            resultDiv.innerHTML = "<span style='color: #dc3545; font-size: 16px;'>Name not found. Please try again or see the host.</span>";
+        }
+    }
+</script>
+
+</body>
+</html>
